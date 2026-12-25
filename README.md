@@ -1,108 +1,65 @@
 # 🎓 Student Performance Predictor
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ml-based-student-performance-predictor-3ppgjmaoyqwulr3kmm3dapp.streamlit.app/)
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikit-learn&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Live-brightgreen)
 
-An interactive ML-powered dashboard that predicts student academic performance based on behavioral features like classroom participation, resource usage, and attendance.
+An interactive machine learning dashboard that predicts student academic performance based on behavioral, demographic, and engagement metrics. Built with **Streamlit** and **scikit-learn**, the app compares five classification models and uses a majority-vote ensemble to deliver predictions along with personalized recommendations.
 
-## 🚀 Live Demo
+---
 
-**Try it here:** [https://ml-based-student-performance-predictor-3ppgjmaoyqwulr3kmm3dapp.streamlit.app/](https://ml-based-student-performance-predictor-3ppgjmaoyqwulr3kmm3dapp.streamlit.app/)
+## ✨ Key Features
 
-## ✨ Features
+- **Multi-Model Ensemble Prediction:** Evaluates input metrics across five classifiers and determines the final result via majority voting.
+- **Automated Training & Comparison:** Trains models dynamically and displays test accuracies in both tabular and interactive bar chart formats.
+- **Actionable Insights:** Generates tailored recommendations based on predicted performance levels.
+- **Interactive Dashboard:** Clean, user-friendly interface built for quick exploration by educators, parents, and students.
 
-- **9 Interactive Visualizations** — Explore data through charts (Class distribution, Gender-wise, Nationality-wise, Grade-wise, etc.)
-- **ML Model Comparison** — Train and compare 5 algorithms:
-  - Decision Tree
-  - Random Forest
-  - Perceptron
-  - Logistic Regression
-  - Multi-Layer Perceptron (MLP)
-- **Live Prediction** — Input student metrics and get instant performance predictions with recommendations
-- **Majority Voting** — Ensemble prediction from all models for robust results
+---
+
+## 🤖 Machine Learning Pipeline
+
+**Dataset:** `AI-Data.csv` (University of Jordan `xAPI-Edu-Data` dataset)
+
+1. **Data Preprocessing**
+   - Label encoding for categorical features
+   - Stratified **70–30** train-test split to preserve class distribution
+2. **Model Training**
+   - Trains 5 classifiers on student behavioral and academic features:
+     - **Decision Tree**
+     - **Random Forest**
+     - **Perceptron**
+     - **Logistic Regression**
+     - **Multi-Layer Perceptron (MLP)**
+   - Evaluates model accuracy on the held-out test set
+3. **Prediction & Recommendations**
+   - Users input student metrics through the Streamlit UI
+   - Each model produces an individual prediction
+   - **Majority vote** determines the final classification, accompanied by a personalized recommendation
+
+---
 
 ## 🛠️ Tech Stack
 
-| Technology               | Purpose                 |
-| ------------------------ | ----------------------- |
-| **Streamlit**            | Web dashboard framework |
-| **Python**               | Backend logic & ML      |
-| **Pandas**               | Data manipulation       |
-| **Seaborn & Matplotlib** | Static visualizations   |
-| **Plotly**               | Interactive charts      |
-| **Scikit-learn**         | Machine learning models |
+- **Language:** Python
+- **Web Framework:** [Streamlit](https://streamlit.io/)
+- **Data & ML:** Pandas, scikit-learn
+- **Visualization:** Matplotlib, Seaborn, Plotly
 
-## 📊 Dataset
-
-**Source:** [Kaggle - xAPI-Edu-Data](https://www.kaggle.com/datasets/aljarah/xAPI-Edu-Data)
-
-**University:** The University of Jordan
-
-**File:** `AI-Data.csv`
-
-| Feature              | Description                                      |
-| -------------------- | ------------------------------------------------ |
-| `raisedhands`        | Number of times student raised hands (0-100)     |
-| `VisITedResources`   | Resources visited online (0-100)                 |
-| `Discussion`         | Group discussion participation (0-100)           |
-| `StudentAbsenceDays` | Attendance: Under-7 or Above-7 days              |
-| **Target: `Class`**  | Performance level: L (Low), M (Medium), H (High) |
+---
 
 ## 🖥️ Run Locally
 
 ```bash
-# Clone the repository
-git clone https://github.com/Akshath-Dubey/ML-based-student-performance-predictor.git
+# 1. Clone the repository
+git clone [https://github.com/Akshath-Dubey/ML-based-student-performance-predictor.git](https://github.com/Akshath-Dubey/ML-based-student-performance-predictor.git)
 
-# Navigate to project
+# 2. Navigate to the project directory
 cd ML-based-student-performance-predictor
 
-# Install dependencies
+# 3. Install dependencies
 pip install -r requirements.txt
 
-# Run the app
+# 4. Run the Streamlit app
 streamlit run app.py
-```
-
-**Local URL:** http://localhost:8501
-
-## 📁 Project Structure
-
-```
-.
-├── app.py              # Main Streamlit application
-├── AI-Data.csv         # Dataset
-├── requirements.txt    # Python dependencies
-└── .gitignore          # Excluded files
-```
-
-## 🤖 Machine Learning Pipeline
-
-1. **Data Preprocessing**
-   - Label encoding for categorical features
-   - Train-test split (70-30) with stratification
-
-2. **Model Training**
-   - 5 classifiers trained on behavioral features
-   - Accuracy evaluated on test set
-
-3. **Prediction**
-   - User inputs student metrics
-   - All 5 models predict individually
-   - Majority vote determines final result
-   - Personalized recommendation provided
-
-## 📈 Model Accuracies
-
-Models are automatically trained and their accuracies displayed in both table and bar chart format within the app.
-
-## 🎯 Use Cases
-
-- Teachers identifying at-risk students early
-- Parents understanding factors affecting performance
-- Students self-assessing study habits
-- Educational institutions analyzing trends
-
----
-
-**Deployed on:** [Streamlit Community Cloud](https://streamlit.io/cloud)  
-**Developer:** [Akshath Dubey](https://github.com/Akshath-Dubey)
